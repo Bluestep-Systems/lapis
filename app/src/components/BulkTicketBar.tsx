@@ -16,8 +16,8 @@ import { loadUsers } from './UserPicker'
  * There is no bulk endpoint. Each ticket goes through the same two actions a single cell
  * edit uses (`updateTicket` for status/priority/estimate/due, `setTicketPeople` for the two
  * owners), so a bulk change obeys exactly the rules a one-off change does, and a ticket the
- * endpoint refuses is reported by number instead of failing the rest. A few run at a time:
- * enough to be quick on a 50-row triage, few enough not to hammer the Maestro.
+ * endpoint refuses is reported by number instead of failing the rest. Tickets on the same
+ * list go one at a time (see `apply`); up to four lists run side by side.
  */
 
 const KEEP = '__keep'
@@ -106,12 +106,28 @@ export default function BulkTicketBar({ tickets, listIdOf, onTicket, onFinished,
     setProgress({ done: 0, total })
     onRunning(true)
 
+    /*
+     * A non-JSON reply is the platform failing before the endpoint answered (the
+     * collision below, or a passing hiccup). Every write here is idempotent, so one
+     * retry after a short pause is safe; a real refusal comes back as JSON and is not
+     * retried.
+     */
+    const attempt = async <T,>(call: () => Promise<T>): Promise<T> => {
+      try {
+        return await call()
+      } catch (err) {
+        if (!(err instanceof ApiError) || (err.code !== 'NON_JSON' && err.code !== 'NOT_PUBLISHED')) throw err
+        await new Promise(r => setTimeout(r, 700))
+        return call()
+      }
+    }
+
     const one = async (t: Ticket) => {
       try {
         const on = { listId: listIdOf(t), entryId: t.entryId }
         let fresh: Ticket | null = null
-        if (hasFields) fresh = await updateTicket(on.listId, on.entryId, fields)
-        if (hasPeople) fresh = await setTicketPeople(on, people)
+        if (hasFields) fresh = await attempt(() => updateTicket(on.listId, on.entryId, fields))
+        if (hasPeople) fresh = await attempt(() => setTicketPeople(on, people))
         if (fresh) onTicket(fresh)
         updated++
       } catch (err) {
@@ -122,10 +138,26 @@ export default function BulkTicketBar({ tickets, listIdOf, onTicket, onFinished,
       }
     }
 
-    const worker = async () => {
-      for (let t = queue.shift(); t; t = queue.shift()) await one(t)
+    /*
+     * ONE AT A TIME PER LIST. Every ticket on a list is a row on that list's record, so two
+     * writes to the same list at once collide on the platform and one comes back as a bare
+     * HTML error page (HTTP 406/500), not JSON - reproduced 2026-12-15 with four
+     * simultaneous no-op writes to one list: two failed, the same four in order all passed.
+     * Different lists are different records, so those still run side by side.
+     */
+    const byList = new Map<string, Ticket[]>()
+    for (const t of queue) {
+      const id = listIdOf(t)
+      if (!byList.has(id)) byList.set(id, [])
+      byList.get(id)!.push(t)
     }
-    await Promise.all(Array.from({ length: Math.min(PARALLEL, total) }, worker))
+    const lanes = [...byList.values()]
+    const worker = async () => {
+      for (let lane = lanes.shift(); lane; lane = lanes.shift()) {
+        for (const t of lane) await one(t)
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(PARALLEL, lanes.length) }, worker))
 
     setProgress(null)
     onRunning(false)
