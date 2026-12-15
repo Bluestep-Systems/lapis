@@ -9,6 +9,7 @@ import {
 } from '../api'
 import { htmlToText } from '../lib/html'
 import UserPicker from './UserPicker'
+import BulkTicketBar, { type BulkFailure } from './BulkTicketBar'
 import { useSession } from '../session'
 
 /** Where a ticket lives. The number is the shareable form; the entry id is the fallback. */
@@ -287,6 +288,20 @@ export default function TicketBoard({
   const [editCell, setEditCell] = useState('')
   const [savingCell, setSavingCell] = useState('')
 
+  /*
+   * Bulk selection: ticked rows, by entry id.
+   *
+   * The bulk bar acts only on ticked rows that are ON SCREEN (`pickedRows` below), never
+   * on the raw set. A tick survives a filter change so narrowing and widening again does
+   * not lose work, but a row hidden by a filter must not be changed by a button whose
+   * count you can see. Changing tab clears the set outright: a different tab is a
+   * different job.
+   */
+  const [picked, setPicked] = useState<Set<string>>(() => new Set())
+  const lastPicked = useRef('')
+  const [bulkRunning, setBulkRunning] = useState(false)
+  const [bulkFailed, setBulkFailed] = useState<BulkFailure[]>([])
+
   const counts = useMemo(() => {
     const c: Record<string, number> = { open: 0, ready: 0, current: 0, completed: 0 }
     for (const t of tickets) c[tabOf(t.status)] = (c[tabOf(t.status)] || 0) + 1
@@ -483,6 +498,59 @@ export default function TicketBoard({
     }))
   }, [rows, byList])
 
+  /** Every row as rendered, top to bottom: what shift-click ranges and select-all walk. */
+  const order = useMemo(() => {
+    const out: Ticket[] = []
+    for (const g of groups) {
+      for (const t of g.rows) {
+        out.push(t)
+        if (expanded[t.entryId]) for (const k of childrenOf[t.entryId] || []) out.push(k)
+      }
+    }
+    return out
+  }, [groups, expanded, childrenOf])
+
+  const pickedRows = useMemo(() => order.filter(t => picked.has(t.entryId)), [order, picked])
+  const allPicked = order.length > 0 && pickedRows.length === order.length
+
+  /** Tick or untick some rows. */
+  function setPicks(ids: string[], on: boolean) {
+    setPicked(prev => {
+      const next = new Set(prev)
+      for (const id of ids) { if (on) next.add(id); else next.delete(id) }
+      return next
+    })
+  }
+
+  /** One row's box. Shift-click ticks (or unticks) everything since the last box clicked. */
+  function pickRow(t: Ticket, on: boolean, shift: boolean) {
+    const from = shift && lastPicked.current ? order.findIndex(r => r.entryId === lastPicked.current) : -1
+    const to = order.findIndex(r => r.entryId === t.entryId)
+    if (from >= 0 && to >= 0) {
+      const [a, b] = from < to ? [from, to] : [to, from]
+      setPicks(order.slice(a, b + 1).map(r => r.entryId), on)
+    } else {
+      setPicks([t.entryId], on)
+    }
+    lastPicked.current = t.entryId
+  }
+
+  function clearPicks() {
+    setPicked(new Set())
+    lastPicked.current = ''
+    setBulkFailed([])
+  }
+
+  function bulkFinished(failed: BulkFailure[], updated: number) {
+    setBulkFailed(failed)
+    // Keep only what failed ticked, so a retry is one click on the same bar.
+    setPicked(new Set(failed.map(f => f.ticket.entryId)))
+    setFailure('')
+    setNotice(failed.length
+      ? `Updated ${updated} ticket${updated === 1 ? '' : 's'}; ${failed.length} could not be changed (still selected).`
+      : `Updated ${updated} ticket${updated === 1 ? '' : 's'}.`)
+  }
+
   function openNew() {
     setCreating(true)
     setDraft({ ...EMPTY_DRAFT, status: TICKET_TABS.find(t => t.key === tab)?.statuses[0] || 'Open' })
@@ -605,7 +673,7 @@ export default function TicketBoard({
 
   /** Move a ticket's status straight from its row, without opening it. */
   function quickStatus(t: Ticket, status: string) {
-    if (busy || !mayEdit) return
+    if (busy || bulkRunning || !mayEdit) return
     setBusy(true); setFailure(''); setNotice('')
     updateTicket(listIdOf(t), t.entryId, { status })
       .then(fresh => { onTicket(fresh); setNotice(`Moved to ${status}.`) })
@@ -636,7 +704,20 @@ export default function TicketBoard({
         className={child ? 'rowlink rowlink--sub' : 'rowlink'}
         data-prio={t.priority}
         data-blocked={t.roadblocked ? '' : undefined}
+        data-picked={picked.has(t.entryId) ? '' : undefined}
       >
+        {mayEdit && (
+          <td className="tickets__pick">
+            <input
+              type="checkbox"
+              checked={picked.has(t.entryId)}
+              disabled={bulkRunning}
+              aria-label={`Select "${t.title}"`}
+              onClick={e => pickRow(t, e.currentTarget.checked, e.shiftKey)}
+              onChange={() => {}}
+            />
+          </td>
+        )}
         <td className="tickets__num">
           {t.ticketNumber === null
             ? <span className="muted">-</span>
@@ -831,7 +912,7 @@ export default function TicketBoard({
           <select
             aria-label={`Move "${t.title}" to another status`}
             value={t.status || 'Open'}
-            disabled={busy || !mayEdit}
+            disabled={busy || bulkRunning || !mayEdit}
             onChange={e => quickStatus(t, e.target.value)}
           >
             {TICKET_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -852,7 +933,7 @@ export default function TicketBoard({
               className="tab"
               data-on={t.key === tab ? '' : undefined}
               aria-current={t.key === tab ? 'true' : undefined}
-              onClick={() => { setTab(t.key); setCreating(false); setFailure('') }}
+              onClick={() => { setTab(t.key); setCreating(false); setFailure(''); clearPicks() }}
             >
               {t.label}
               <span className="tab__n">{counts[t.key] || 0}</span>
@@ -1031,6 +1112,34 @@ export default function TicketBoard({
           <button type="button" className="board2__failure-x" onClick={() => setFailure('')}
                   aria-label="Dismiss">×</button>
         </p>
+      )}
+
+      {mayEdit && pickedRows.length > 0 && (
+        <BulkTicketBar
+          tickets={pickedRows}
+          listIdOf={listIdOf}
+          onTicket={onTicket}
+          onFinished={bulkFinished}
+          onClear={clearPicks}
+          onRunning={setBulkRunning}
+        />
+      )}
+      {bulkFailed.length > 0 && (
+        <div className="board2__failure" role="alert">
+          <div>
+            <strong>Not changed:</strong>
+            <ul className="bulkfail">
+              {bulkFailed.map(f => (
+                <li key={f.ticket.entryId}>
+                  {f.ticket.ticketNumber !== null ? '#' + f.ticket.ticketNumber + ' ' : ''}
+                  {f.ticket.title} — <span className="muted">{f.message}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button type="button" className="board2__failure-x" onClick={() => setBulkFailed([])}
+                  aria-label="Dismiss">×</button>
+        </div>
       )}
 
       {/* Create collects only the essentials. Details, time, files and the roadblock all
@@ -1248,6 +1357,22 @@ export default function TicketBoard({
           <table className="fields tickets">
             <thead>
               <tr>
+                {mayEdit && (
+                  <th scope="col" className="tickets__pick">
+                    <input
+                      type="checkbox"
+                      checked={allPicked}
+                      ref={el => { if (el) el.indeterminate = pickedRows.length > 0 && !allPicked }}
+                      disabled={bulkRunning}
+                      aria-label={allPicked ? 'Clear the selection' : 'Select every ticket shown'}
+                      title="Select every ticket shown. Shift-click a row's box to select a range."
+                      onChange={() => {
+                        if (allPicked) clearPicks()
+                        else setPicks(order.map(t => t.entryId), true)
+                      }}
+                    />
+                  </th>
+                )}
                 <th scope="col" className="tickets__num">#</th>
                 <th scope="col">Title</th>
                 {spansLists && !byList && <th scope="col">{listNoun}</th>}
@@ -1270,7 +1395,22 @@ export default function TicketBoard({
                           board - List in status mode, Status in list mode - and a group
                           row that spans the wrong count leaves a visible notch in the
                           table. */}
-                      <td colSpan={spansLists ? 9 : 8}>
+                      <td colSpan={(spansLists ? 9 : 8) + (mayEdit ? 1 : 0)}>
+                        {mayEdit && (() => {
+                          const ids = g.rows.map(t => t.entryId)
+                          const n = ids.filter(id => picked.has(id)).length
+                          return (
+                            <input
+                              type="checkbox"
+                              className="grouprow__pick"
+                              checked={n === ids.length}
+                              ref={el => { if (el) el.indeterminate = n > 0 && n < ids.length }}
+                              disabled={bulkRunning}
+                              aria-label="Select this group"
+                              onChange={() => setPicks(ids, n !== ids.length)}
+                            />
+                          )
+                        })()}
                         {g.list ? (
                           g.list.clientId
                             ? <Link className="grouprow__list" to={`/clients/${g.list.clientId}/tickets`}>{g.list.name}</Link>
