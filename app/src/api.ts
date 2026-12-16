@@ -1256,6 +1256,19 @@ export interface TicketConversation {
   narration: { text: string; at?: string }[]
 }
 
+export interface AiCostRow {
+  id: string
+  sessionId: string
+  userId: string
+  who: string
+  label: string
+  usd: number
+  tokens: { input: number; output: number; cacheRead: number; cacheWrite: number }
+  models: string[]
+  firstAt: string
+  lastAt: string
+}
+
 export interface Ticket {
   entryId: string
   /** Global running number. Null only for a ticket that predates numbering. */
@@ -1289,6 +1302,10 @@ export interface Ticket {
 
   attachments: Attachment[]
   components: ComponentRef[]
+  /** AI spend attributed to this ticket, one row per session. May be missing on older responses. */
+  aiCost?: AiCostRow[]
+  /** Total of `aiCost`, in USD. */
+  aiCostUsd?: number
   /** Present only on a ticket that came from Wesley, and only on a single-ticket read. */
   conversation: TicketConversation | null
   /** True when this ticket was raised through the guided intake. */

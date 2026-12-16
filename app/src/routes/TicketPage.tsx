@@ -10,7 +10,7 @@ import {
   formatHours, formatMinutes, formatBytes, MAX_ATTACHMENT_BYTES, MAX_RECORDING_BYTES, ceilingFor,
   TICKET_STATUSES, TICKET_PRIORITIES, COMPONENT_KINDS, COMPONENT_CHANGES,
   sprintLabel,
-  type Ticket, type TicketFieldKey, type TimeEntry, type ComponentRef, type ActivityItem,
+  type Ticket, type AiCostRow, type TicketFieldKey, type TimeEntry, type ComponentRef, type ActivityItem,
 } from '../api'
 import {
   recordingSupported, startRecording, blobToBase64, recordingExt, recordingLooksValid, base64MatchesBlob, formatClock, REC_MAX_MS,
@@ -62,6 +62,20 @@ type State =
 
 const LOGIN_URL = '/shared/login/login.jsp?desturl=' +
   encodeURIComponent(window.location.pathname + window.location.search)
+
+function formatUsd(n: number): string {
+  if (n > 0 && n < 0.005) return '<$0.01'
+  return '$' + n.toFixed(2)
+}
+
+/** MM/DD/YYYY h:mm AM/PM in the viewer's local time. */
+function formatLocalStamp(iso: string): string {
+  const d = new Date(iso)
+  if (isNaN(d.getTime())) return ''
+  const p = (x: number) => String(x).padStart(2, '0')
+  const h = d.getHours()
+  return `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()} ${h % 12 || 12}:${p(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`
+}
 
 function draftOf(t: Ticket): Draft {
   return {
@@ -627,6 +641,8 @@ export default function TicketPage() {
   const est = ticket.estHours
   const logged = ticket.loggedHours || 0
   const overBudget = est !== null && est > 0 && logged > est
+  const aiRows = (ticket.aiCost ?? []).slice().sort((a, b) => (a.lastAt < b.lastAt ? 1 : a.lastAt > b.lastAt ? -1 : 0))
+  const aiTotal = ticket.aiCostUsd ?? aiRows.reduce((n, r) => n + r.usd, 0)
   const liveMinutes = ticket.timerRunning
     ? Math.max(elapsedSince(ticket.timerStartedAt), ticket.timerElapsedMinutes || 0)
     : 0
@@ -1539,6 +1555,27 @@ export default function TicketPage() {
               </ul>
             )}
           </section>
+
+          {aiRows.length > 0 && (
+            <section className="tcard tcard--rail">
+              <h2 className="tcard__railh">AI cost</h2>
+              <ul className="tlog">
+                {aiRows.map((r: AiCostRow) => (
+                  <li key={r.id} className="tlog__e">
+                    <span className="tlog__t">{formatUsd(r.usd)}</span>
+                    <span className="tlog__d">{formatLocalStamp(r.lastAt)}</span>
+                    <span className="tlog__note">
+                      {r.label || '—'}
+                      <span className="muted"> · {r.who}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="railtot">
+                <strong>Total {formatUsd(aiTotal)}</strong>
+              </p>
+            </section>
+          )}
         </aside>
       </div>
     </section>
