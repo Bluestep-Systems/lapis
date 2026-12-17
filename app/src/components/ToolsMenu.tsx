@@ -45,7 +45,7 @@ interface Group {
   tools: Tool[]
 }
 
-// Ids verified to resolve on this org (U142140) via remoteObject. They are
+// Ids verified to resolve on Cobalt (U142140) via remoteObject; Lapis (U142227) is a copy of it. They are
 // global (`___` with no U segment), not per-org, despite eccrm's note to refresh
 // them per deployment.
 const GROUPS: Group[] = [

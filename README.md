@@ -1,10 +1,32 @@
-# Cobalt: schema explorer
+# Lapis: task management for the Platform team
+
+Lapis is the Platform team's copy of **Cobalt**, the ticketing and CRM app Behavioral
+built and runs at <https://cobalt.bluestep.net/>. It runs in the Lapis org (**U142227**),
+which was copied from Cobalt's org (U142140).
+
+- **Served at:** `https://lapis.bluestep.net/` through the Lapis Git Site `120062___1`.
+  Until that host is pointed at the site, `lapis.bluestep.net` is the org admin host.
+- **Upstream:** this repo started from `bpayneBluestep/cobalt-gitsite` @ `6c58cc5`. To bring
+  in Behavioral's later changes, run `git remote add upstream https://github.com/bpayneBluestep/cobalt-gitsite`
+  once, then `git fetch upstream` and `git merge upstream/main`. Expect conflicts on the few
+  lines this repo changed (hosts, org ids, this header). A change that needs a newer Cobalt
+  Maestro must ship with the matching server scripts in U142227.
+- **Server side** lives in the Lapis org, not here: Cobalt Maestro (`/b/maestro`) and the
+  other `/b/*` endpoints and formulas, copied from Cobalt.
+- `app/src/schema.json` is still Cobalt's snapshot. Regenerate it with
+  `npm run extract-schema` (default org is now U142227) once AI tools are enabled on Lapis.
+
+Everything below is Cobalt's own README, with hosts and the org id changed to Lapis.
+
+---
+
+## Cobalt: schema explorer
 
 A visual map of a BlueStep org's Relate schema: record types and their categories,
 every form, and each form's fields. Built to answer "what's actually in this org?"
 and "which form owns `C1611`?" without digging through the platform UI.
 
-**Live at <https://cobalt.bluestep.net/>.**
+**Live at <https://lapis.bluestep.net/>.**
 
 Static SPA deployed as a BlueStep GitSite. Routes are served at the host root; the
 hashed assets are served under `/spa/` (see [Routes at the root](#routes-at-the-root-assets-under-spa)).
@@ -36,7 +58,7 @@ The page reads `app/src/schema.json`, extracted from the platform and committed.
 It is a point-in-time snapshot: regenerate it after changing the org's schema:
 
 ```bash
-npm run extract-schema                  # default org: Cobalt (U142140)
+npm run extract-schema                  # default org: Lapis (U142227)
 npm run extract-schema -- --org U141985 # any org you can reach
 npm run build                           # rebuild the artifact
 ```
@@ -86,7 +108,7 @@ redeploy.
 
 - Git Ref: `main`
 - Index Path: `index.html`
-- Served at: `https://cobalt.bluestep.net/`
+- Served at: `https://lapis.bluestep.net/`
 
 ## Routes at the root, assets under `/spa/`
 
@@ -138,9 +160,9 @@ pod answers `502`. Neither is a routing problem: don't paper over either client-
 ### Verifying a deploy
 
 ```bash
-curl -sk -H 'Sec-Fetch-Mode: navigate' https://cobalt.bluestep.net/clients/x  # 200, shell
-curl -sk https://cobalt.bluestep.net/assets/index.js                          # 404, expected
-curl -sk https://cobalt.bluestep.net/spa/assets/index-<hash>.js               # 200, the file
+curl -sk -H 'Sec-Fetch-Mode: navigate' https://lapis.bluestep.net/clients/x  # 200, shell
+curl -sk https://lapis.bluestep.net/assets/index.js                          # 404, expected
+curl -sk https://lapis.bluestep.net/spa/assets/index-<hash>.js               # 200, the file
 ```
 
 `index.html` is served `no-cache`, other files `public, max-age=300`, so the hashed
@@ -195,6 +217,6 @@ in-app page, which is what keeps the two surfaces identical.
 `/spa/vendor/`, never bundled) and `pdf-lib.js` (fetched by the SERVER-side stamper
 in Cobalt Maestro/AgreementSign — removing it breaks completion, not this app).
 
-Server side: `U142140/Cobalt Maestro` (envelope + template actions, as-caller),
-`U142140/Cobalt AgreementSign` (public runAsSuper, token-gated), and the
+Server side: `U142227/Cobalt Maestro` (envelope + template actions, as-caller),
+`U142227/Cobalt AgreementSign` (public runAsSuper, token-gated), and the
 `Cobalt Agreement Sweep` formula (reminders + expiry, 30 min).

@@ -126,8 +126,9 @@ const CAPABILITY_LABELS: Record<Capability, string> = {
   manageClientAccess: 'Leadership or Client Success',
 }
 
-const CANONICAL_HOST = 'cobalt.bluestep.net'
-const STALE_INVITE_HOST = 'cobalt-beh.bluestep.net'
+const CANONICAL_HOST = 'lapis.bluestep.net'
+// Lapis has no separate invite-landing site yet (Cobalt's is cobalt-beh.bluestep.net). Set its host here once one exists.
+const STALE_INVITE_HOST = ''
 
 function Shell() {
   const { loading, error, signedOut, refusal, can, roles, reload, setRefusal } = useSession()

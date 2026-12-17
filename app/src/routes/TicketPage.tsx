@@ -1169,7 +1169,7 @@ export default function TicketPage() {
                 <div className="ef ef--wide">
                   <label htmlFor="c-url">Link</label>
                   <input id="c-url" type="url" value={comp.url} autoComplete="off"
-                    placeholder="https://cobaltorg.bluestep.net/…"
+                    placeholder="https://lapis.bluestep.net/…"
                     onChange={e => setComp(c => ({ ...c, url: e.target.value }))} />
                 </div>
                 <div className="ef ef--wide tsec__formfoot">

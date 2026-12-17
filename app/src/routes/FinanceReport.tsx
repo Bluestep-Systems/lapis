@@ -218,7 +218,7 @@ export default function FinanceReport() {
           {monthly.revenueStale && monthly.revenueThrough && (
             <p className="trep__warn trep__warn--soft">
               The revenue export runs through {ymLabel(monthly.revenueThrough)}. Drop a fresh
-              QuickBooks export on the {loaded.inputs.orgName || 'Behavioral'} record's Financial
+              QuickBooks export on the {loaded.inputs.orgName || 'organization'} record's Financial
               Data form to bring it up to date.
             </p>
           )}
@@ -336,7 +336,7 @@ function TabBody({ tab, m, ym, href, client, stream, setStream }: {
 /** One named callout per file that is not in the numbers. */
 function Problems({ problems, org }: { problems: Problem[]; org: string }) {
   if (!problems.length) return null
-  const record = `the ${org || 'Behavioral'} record's Financial Data form`
+  const record = `the ${org || 'organization'} record's Financial Data form`
   return (
     <>
       {problems.map(p => (

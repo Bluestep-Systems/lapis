@@ -2,7 +2,7 @@
 /*
  * Extract a BlueStep org's Relate schema into app/src/schema.json.
  *
- *   npm run extract-schema                 # default org (Cobalt, U142140)
+ *   npm run extract-schema                 # default org (Lapis, U142227)
  *   npm run extract-schema -- --org U141985
  *   npm run extract-schema -- --org U142140 --out app/src/schema.json
  *
@@ -27,7 +27,7 @@ import process from 'node:process';
 
 const GATEWAY_HOST = 'gateway.bluestep.net';
 const GATEWAY_PATH = '/mcp';
-const DEFAULT_ORG = 'U142140';
+const DEFAULT_ORG = 'U142227';
 
 // ---------------------------------------------------------------- args
 function parseArgs(argv) {

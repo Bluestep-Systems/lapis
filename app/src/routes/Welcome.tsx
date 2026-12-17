@@ -25,7 +25,7 @@ export default function Welcome() {
       <div className="noaccess">
         <p className="noaccess__fix">
           Once someone in Leadership finishes your setup, sign in at{' '}
-          <a className="inlink" href="https://cobalt.bluestep.net/">cobalt.bluestep.net</a>{' '}
+          <a className="inlink" href="https://lapis.bluestep.net/">lapis.bluestep.net</a>{' '}
           with the username and password you just made. If it has been a while, ask them to
           finish it on Settings → Users.
         </p>
