@@ -14,7 +14,7 @@ export default function UnderConstruction({ section }: { section: Section }) {
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>{section.label}</h1>
         <p className="page__sub-text">{section.purpose}</p>
       </header>

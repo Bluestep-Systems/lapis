@@ -204,7 +204,7 @@ export default function VideoPage() {
                 <p className="muted vid-hint">Anyone with the link can watch. No BlueStep login needed.</p>
               </>
             ) : (
-              <p className="muted">The public link is off. Nobody outside Cobalt can watch this video.</p>
+              <p className="muted">The public link is off. Nobody outside Lapis can watch this video.</p>
             )}
             {v.canManage && (
               <button type="button" className={'btn btn--sm ' + (isPublic ? 'btn--ghost' : '')} disabled={busy}

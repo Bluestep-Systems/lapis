@@ -127,7 +127,7 @@ function changedFields(draft: Draft, saved: Ticket): Partial<Record<TicketFieldK
 function claudePrompt(t: Ticket, ehrLink: string): string {
   const number = t.ticketNumber === null ? t.entryId : `#${t.ticketNumber}`
   const lines = [
-    `I'm working on Cobalt ticket ${number}: ${t.title || 'untitled'}.`,
+    `I'm working on Lapis ticket ${number}: ${t.title || 'untitled'}.`,
     '',
     `Client: ${t.clientName || t.listName || 'internal'}`,
   ]

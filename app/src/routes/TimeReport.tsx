@@ -381,7 +381,7 @@ export default function TimeReport() {
               <h2 className="tcard__h">Who logged it</h2>
               <p className="note">
                 One row per person, not per spelling: “Scott, Dan” and “Dan Scott” are
-                the same person and count once. Anyone with no Cobalt record is marked.
+                the same person and count once. Anyone with no Lapis record is marked.
               </p>
               <BarRows
                 rows={view.personRows}

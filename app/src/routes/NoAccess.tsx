@@ -19,10 +19,10 @@ export default function NoAccess({ what, needs }: { what: string; needs?: string
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>{what} is not yours to open</h1>
         <p className="page__sub-text">
-          Your roles decide which parts of Cobalt you can reach. This one is not among them.
+          Your roles decide which parts of Lapis you can reach. This one is not among them.
         </p>
       </header>
 

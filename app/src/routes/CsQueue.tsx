@@ -189,7 +189,7 @@ export default function CsQueue() {
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>Client Success</h1>
         <p className="page__sub-text">
           No client goes quiet, no bad signal goes unowned. Every current client is here

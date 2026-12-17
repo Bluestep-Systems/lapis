@@ -482,7 +482,7 @@ export default function BillableReport() {
 
       {report && report.truncated && (
         <p className="trep__warn">
-          Cobalt's billable figures start at {report.epoch}. ClickUp's billable flag was
+          Lapis's billable figures start at {report.epoch}. ClickUp's billable flag was
           not in use before then, so a figure for an earlier week would be an artifact of
           the old system rather than a fact about the work.
         </p>

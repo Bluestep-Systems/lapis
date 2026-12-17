@@ -171,7 +171,7 @@ function Shell() {
   if (error) {
     return (
       <div className="boot boot--bad">
-        <h1>Cobalt could not read your session</h1>
+        <h1>Lapis could not read your session</h1>
         <p>{error}</p>
         {/* Signing out is the one useful action here: a half-valid session is the most
             likely cause, and starting over clears it. */}
@@ -189,7 +189,7 @@ function Shell() {
       <header className="topbar">
         <Link to="/" className="brand">
           <span className="brand__mark" aria-hidden="true" />
-          <span className="brand__name">Cobalt</span>
+          <span className="brand__name">Lapis</span>
           <span className="brand__sub">ERP</span>
         </Link>
 

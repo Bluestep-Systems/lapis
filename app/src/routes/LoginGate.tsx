@@ -92,13 +92,13 @@ export default function LoginGate({ onAuthenticated, onRefused }: {
       <main className="login__card">
         <div className="login__brand">
           <span className="brand__mark" aria-hidden="true" />
-          <span className="login__name">Cobalt</span>
+          <span className="login__name">Lapis</span>
           <span className="login__sub">ERP</span>
         </div>
 
         <h1 className="login__title">Sign in</h1>
         <p className="login__lede">
-          Cobalt reads live BlueStep data, so everything here is behind your account.
+          Lapis reads live BlueStep data, so everything here is behind your account.
         </p>
 
         {/* Assertive rather than polite: the user is waiting on this answer and has
@@ -107,7 +107,7 @@ export default function LoginGate({ onAuthenticated, onRefused }: {
 
         {blocked && (
           <div className="login__blocked" role="alert">
-            <p className="login__blockedhead">Signed in, but not to Cobalt</p>
+            <p className="login__blockedhead">Signed in, but not to Lapis</p>
             <p>{blocked}</p>
           </div>
         )}

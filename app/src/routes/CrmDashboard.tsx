@@ -71,7 +71,7 @@ export default function CrmDashboard() {
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>CRM</h1>
         <p className="page__sub-text">
           Who we are talking to, what stage they are at, and what happens next.

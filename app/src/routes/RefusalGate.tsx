@@ -96,7 +96,7 @@ export default function RefusalGate({ refusal }: { refusal: SessionRefusal }) {
       <main className="login__card">
         <div className="login__brand">
           <span className="brand__mark" aria-hidden="true" />
-          <span className="login__name">Cobalt</span>
+          <span className="login__name">Lapis</span>
           <span className="login__sub">ERP</span>
         </div>
 

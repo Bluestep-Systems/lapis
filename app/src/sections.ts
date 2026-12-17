@@ -140,7 +140,7 @@ export const SECTIONS: Section[] = [
       'Owner-scoped nudges when an account crosses into Red, once there is anything to send them with',
       'Per-contact survey targeting, when an account needs more than one voice heard',
       'NPS over time, once there is a year of identified answers worth charting',
-      'A client-facing support panel: the strongest thing beh had that Cobalt does not',
+      'A client-facing support panel: the strongest thing beh had that Lapis does not',
     ],
     foundation:
       'Health is computed on every read from the touchpoint log, the survey responses and the ' +
@@ -193,7 +193,7 @@ export const SECTIONS: Section[] = [
     label: 'Settings',
     built: true,
     needs: 'viewSettings',
-    purpose: 'How Cobalt is set up: who works here, and the lists everything else picks from.',
+    purpose: 'How Lapis is set up: who works here, and the lists everything else picks from.',
     planned: [
       'Option lists, departments, deal phases, ticket statuses: editable rather than in code',
       'Permissions: who can move a company between stages, who can see money',

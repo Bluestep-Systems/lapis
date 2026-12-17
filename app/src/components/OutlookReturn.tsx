@@ -90,7 +90,7 @@ export default function OutlookReturn() {
     <div className={'oreturn' + (result.ok ? '' : ' oreturn--bad')} role="status">
       <p className="oreturn__text">
         {result.ok
-          ? 'Outlook connected. Cobalt can now send mail as you.'
+          ? 'Outlook connected. Lapis can now send mail as you.'
           : `Outlook not connected. ${result.message}`}
       </p>
       <button type="button" className="oreturn__x" onClick={() => setResult(null)}

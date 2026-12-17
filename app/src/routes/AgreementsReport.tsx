@@ -118,7 +118,7 @@ const signers = (r: Row) => r.recipients.filter(x => x.kind !== 'cc')
 
 function whereThey(x: Recipient): string {
   if (x.viewedAt) return `opened ${fmtDate(x.viewedAt)}`
-  if (x.kind === 'consultant' || x.kind === 'inperson') return 'signs in Cobalt'
+  if (x.kind === 'consultant' || x.kind === 'inperson') return 'signs in Lapis'
   if (x.notifiedAt) return `emailed ${fmtDate(x.notifiedAt)}, not opened`
   return 'not opened yet'
 }

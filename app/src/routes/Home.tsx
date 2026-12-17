@@ -166,7 +166,7 @@ export default function Home() {
   return (
     <section className="page home">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>{greeting(firstName)}</h1>
         {d && (
           <p

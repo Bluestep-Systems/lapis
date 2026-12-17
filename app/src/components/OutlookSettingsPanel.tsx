@@ -359,7 +359,7 @@ export default function OutlookSettingsPanel() {
                           <span>Send client surveys automatically</span>
                         </label>
                         <p className="ef__hint">
-                          Off, no survey is ever sent. On, Cobalt emails each client's primary
+                          Off, no survey is ever sent. On, Lapis emails each client's primary
                           contact every 90 days on weekday mornings: first from Noel, then a
                           follow-up from Brandon ten days later.
                         </p>

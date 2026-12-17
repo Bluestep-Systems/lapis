@@ -16,7 +16,7 @@ export default function Welcome() {
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>{first ? `You're all set, ${first}` : "You're all set"}</h1>
         <p className="page__sub-text">
           Your account is ready. An admin will set up your permissions. Check back later.

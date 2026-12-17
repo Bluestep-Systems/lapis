@@ -160,7 +160,7 @@ function buildCards(sc: ScorecardData | null, scNote: string, m: Model | null, f
     }
   }
   cards.push(soon('ttv-variance', 'Program Success', 'Time To Value Variance', 'Noel Miller',
-    'Cobalt does not record an onboarding’s start, expected end and completion dates.'))
+    'Lapis does not record an onboarding’s start, expected end and completion dates.'))
   {
     const base = {
       id: 'net-dollar-retention', category: 'Program Success', owner: 'Noel Miller',
@@ -290,9 +290,9 @@ function buildCards(sc: ScorecardData | null, scNote: string, m: Model | null, f
     }
   }
   cards.push(soon('eccrm-signups', 'Sales/Marketing', 'New ECs Signed Up for the ECCRM', 'Brandon Payne',
-    'ECCRM sign-ups are not counted in Cobalt yet.'))
+    'ECCRM sign-ups are not counted in Lapis yet.'))
   cards.push(soon('directory-claims', 'Sales/Marketing', 'Program Directory Listings Claimed', 'Brandon Payne',
-    'Claimed listings live in the Program Directory, which Cobalt does not read yet.'))
+    'Claimed listings live in the Program Directory, which Lapis does not read yet.'))
 
   // ── Finance ────────────────────────────────────────────────────────────────
   {
@@ -362,13 +362,13 @@ function buildCards(sc: ScorecardData | null, scNote: string, m: Model | null, f
     }
   }
   cards.push(soon('avg-contribution-margin', 'Finance', 'Average Contribution Margin', 'Brandon Payne',
-    'Cobalt has revenue and hours per client, but no cost per client to set against them.'))
+    'Lapis has revenue and hours per client, but no cost per client to set against them.'))
 
   // ── Engineering ────────────────────────────────────────────────────────────
   cards.push(soon('sprint-completion', 'Engineering', 'Sprint Completion Percentage', 'Brandon Payne',
     'A ticket keeps one sprint number, so what a sprint committed to at its start is not stored.'))
   cards.push(soon('updates-to-prod', 'Engineering', 'Updates Pushed to Production', 'Brandon Payne',
-    'Nothing in Cobalt records a publish to production.'))
+    'Nothing in Lapis records a publish to production.'))
 
   return cards
 }

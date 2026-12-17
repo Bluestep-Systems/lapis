@@ -382,7 +382,7 @@ export default function ArtifactPage() {
       <div className="callout callout--plain res-pull">
         <p className="callout__title">Pull with Claude Code</p>
         <p>
-          In any BlueStep workspace: <code>pull the {a.slug} artifact from cobalt</code> —
+          In any BlueStep workspace: <code>pull the {a.slug} artifact from lapis</code> —
           the files land in <code>./artifacts/{a.slug}/</code>, explainer included.
         </p>
       </div>

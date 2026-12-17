@@ -82,7 +82,7 @@ export default function UserMenu() {
     if (connBusy) return
     if (!window.confirm(
       'Forget your stored Outlook token?\n\n' +
-      'Cobalt will stop sending mail as you. This does not withdraw the permission at ' +
+      'Lapis will stop sending mail as you. This does not withdraw the permission at ' +
       'Microsoft: do that in your Microsoft account if you want it fully revoked.',
     )) return
     setConnBusy('disconnect'); setConnErr('')

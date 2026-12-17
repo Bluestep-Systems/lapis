@@ -167,7 +167,7 @@ export default function Settings() {
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>Settings</h1>
         <p className="page__sub-text">
           Who works here, what they do, and who they report to.

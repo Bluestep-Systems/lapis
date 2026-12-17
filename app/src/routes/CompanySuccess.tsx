@@ -407,7 +407,7 @@ export default function CompanySuccess() {
 
               {surveys && surveys.rows.length === 0 && surveys.invites.length === 0 && (
                 <p className="empty">
-                  No survey has gone to this client yet. Cobalt sends them on its own,
+                  No survey has gone to this client yet. Lapis sends them on its own,
                   to the primary contact, every 90 days.
                 </p>
               )}

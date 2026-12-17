@@ -81,7 +81,7 @@ export default function CsSurveys() {
         <p className="eyebrow">Client Success</p>
         <h1>Surveys</h1>
         <p className="page__sub-text">
-          Four questions every 90 days, sent by Cobalt to each client's primary contact
+          Four questions every 90 days, sent by Lapis to each client's primary contact
           and answered with a name attached. Every response is emailed to Brandon and Noel
           the moment it lands.
         </p>
@@ -184,7 +184,7 @@ export default function CsSurveys() {
                 {d.invites.some(i => i.sentAt)
                   ? <>Surveys have gone out and none have come back yet. Nothing is wrong
                       until a quarter closes with a response rate near zero.</>
-                  : <>No survey has gone out yet. Cobalt sends them on its own once sending
+                  : <>No survey has gone out yet. Lapis sends them on its own once sending
                       is switched on, a few each weekday.</>}
               </p>
             </div>

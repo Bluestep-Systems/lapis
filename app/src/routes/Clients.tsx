@@ -458,7 +458,7 @@ export default function Clients() {
                     <td>{row.state || <span className="muted">-</span>}</td>
                     <td>{row.postalCode || <span className="muted">-</span>}</td>
                     {/* Straight into the client's own BlueStep org. A new tab, always:
-                        this leaves Cobalt for a different system entirely, and coming
+                        this leaves Lapis for a different system entirely, and coming
                         "back" would mean losing whatever you had open here. */}
                     <td className="clients__org">
                       {row.ehrLink

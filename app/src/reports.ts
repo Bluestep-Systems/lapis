@@ -36,7 +36,7 @@ export const REPORTS: ReportCard[] = [
       'or red against its target, who owns it, and the rows behind it so it can be checked.',
     source:
       'Client touchpoints and survey scores, demo dates on deals, and the QuickBooks ' +
-      'exports the Finance report reads. Measures Cobalt has no data for yet are listed ' +
+      'exports the Finance report reads. Measures Lapis has no data for yet are listed ' +
       'as coming soon.',
     needs: 'viewScorecard',
   },
@@ -48,7 +48,7 @@ export const REPORTS: ReportCard[] = [
       'How clients rate us and whether it is getting better: response rate, NPS and ' +
       'average score by month or quarter, and which clients are unhappy or not answering.',
     source:
-      'Every survey Cobalt has sent and every answer that came back, read fresh each ' +
+      'Every survey Lapis has sent and every answer that came back, read fresh each ' +
       'time the report opens. Account owner and support level come from the client record.',
     needs: 'viewSurveys',
   },

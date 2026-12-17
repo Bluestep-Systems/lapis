@@ -592,7 +592,7 @@ export default function SurveyReport() {
                 {view.sent > 0
                   ? <>{view.sent} survey{view.sent === 1 ? ' has' : 's have'} gone out and none
                       {view.sent === 1 ? ' has' : ' have'} come back yet. Scores fill in here as clients answer.</>
-                  : <>No survey has gone out in this view. Cobalt sends two each weekday,
+                  : <>No survey has gone out in this view. Lapis sends two each weekday,
                       and each client is asked again every 90 days.</>}
               </p>
             </div>

@@ -844,7 +844,7 @@ export default function Sprints() {
   return (
     <section className="page">
       <header className="page__head">
-        <p className="eyebrow">Cobalt</p>
+        <p className="eyebrow">Lapis</p>
         <h1>Sprints</h1>
         <p className="page__sub-text">
           One sprint at a time. Each engineer's committed estimates against their capacity
@@ -924,7 +924,7 @@ export default function Sprints() {
             {unresolved.map(a => a.name).join(', ')} cannot be given work: a ticket stores
             the engineer as a user, and these rows hold a name with no user behind it.
             Edit each one and pick the person, or add them under Settings if they have no
-            Cobalt login yet.
+            Lapis login yet.
           </p>
         </div>
       )}
@@ -957,7 +957,7 @@ export default function Sprints() {
               <div className="editcard__head">
                 <h2>{engEditing === 'new' ? 'New engineer' : 'Edit engineer'}</h2>
                 <p className="note">
-                  An engineer is somebody with a Cobalt login. Pick them and their name
+                  An engineer is somebody with a Lapis login. Pick them and their name
                   and email come from their own record, which is how a ticket's
                   responsible engineer finds their column.
                 </p>

@@ -364,7 +364,7 @@ export async function login(username: string, password: string): Promise<LoginRe
       reason: 'noAccess',
       error:
         'Your username and password were accepted. You are signed in to BlueStep. But ' +
-        'this account has no access to the endpoint Cobalt reads its data from, so there ' +
+        'this account has no access to the endpoint Lapis reads its data from, so there ' +
         'is nothing to show you. An administrator needs to grant this account access to ' +
         'the Cobalt Maestro endpoint; signing in again will not help. (If an administrator ' +
         'just set your password, open My Account at /shared/user/myprofile.jsp to choose ' +
@@ -796,7 +796,7 @@ export async function changeExpiredPassword(fixUrl: string, password: string): P
     const forms = Array.from(doc.querySelectorAll('form'))
     const form = forms.find(f => f.getAttribute('name') === 'Relate' && f.querySelector('input[type="password"]'))
       || forms.find(f => f.querySelector('input[type="password"]'))
-    if (!form) return unsupported('Your profile page has no password field Cobalt can fill in.')
+    if (!form) return unsupported('Your profile page has no password field Lapis can fill in.')
 
     const pwInputs = Array.from(form.querySelectorAll('input[type="password"]'))
       .map(i => i.getAttribute('name') || '')
@@ -805,7 +805,7 @@ export async function changeExpiredPassword(fixUrl: string, password: string): P
     const primaries = pwInputs.filter(n => !n.startsWith('_confirm'))
     const field = primaries.find(n => pwInputs.includes(`_confirm${n}`))
       || (primaries.length === 1 ? primaries[0] : '')
-    if (!field) return unsupported('Cobalt could not tell which field on your profile is the password.')
+    if (!field) return unsupported('Lapis could not tell which field on your profile is the password.')
 
     const body = serializeForm(form)
     body.set(field, password)
@@ -815,7 +815,7 @@ export async function changeExpiredPassword(fixUrl: string, password: string): P
     else if (!body.get('_postEvent')) body.set('_postEvent', 'commit')
 
     const action = new URL(form.getAttribute('action') || page.url, page.url)
-    if (action.origin !== window.location.origin) return unsupported('Your profile form posts somewhere Cobalt will not send a password.')
+    if (action.origin !== window.location.origin) return unsupported('Your profile form posts somewhere Lapis will not send a password.')
 
     const saved = await fetch(action.toString(), {
       method: 'POST',
@@ -862,7 +862,7 @@ export async function changeExpiredPassword(fixUrl: string, password: string): P
     if (error) return { ok: false, reason: 'invalid', error }
     return unsupported('The platform did not accept the new password, and did not say why.')
   } catch {
-    return unsupported('Cobalt could not reach your profile page.')
+    return unsupported('Lapis could not reach your profile page.')
   }
 }
 

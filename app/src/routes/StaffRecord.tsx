@@ -103,7 +103,7 @@ export default function StaffRecord() {
     if (!s.isSelf) return
     if (!window.confirm(
       'Forget your stored Outlook token?\n\n' +
-      'Cobalt will stop sending mail as you. This does not withdraw the permission at ' +
+      'Lapis will stop sending mail as you. This does not withdraw the permission at ' +
       'Microsoft.',
     )) return
     setBusy('outlook'); setNotice(''); setFailure('')
@@ -457,7 +457,7 @@ export default function StaffRecord() {
           explains the missing button, the second is a boundary worth stating out loud.
         */}
         <p className="panel__foot">
-          Passwords are not editable from Cobalt. They are platform system fields that no
+          Passwords are not editable from Lapis. They are platform system fields that no
           script can write, and only the account holder can change their own.
           {s.isSelf && s.accountToolingUrl && (
             <> <a className="inlink" href={s.accountToolingUrl} target="_blank"

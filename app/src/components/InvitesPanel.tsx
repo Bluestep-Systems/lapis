@@ -121,7 +121,7 @@ export default function InvitesPanel({ onPeopleChanged }: { onPeopleChanged: () 
       {open && (
         <div className="editcard">
           <div className="editcard__head">
-            <h2>Invite someone to Cobalt</h2>
+            <h2>Invite someone to Lapis</h2>
             <p className="note">
               We email them a link to create their BlueStep login. It works for 14 days. Nothing
               below takes effect until you press Finish setup after they sign up.

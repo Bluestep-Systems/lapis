@@ -334,7 +334,7 @@ function DeleteEnvelopeModal({
         </div>
         <ul className="env-del-list">
           {completed && (
-            <li><b>This is a fully signed agreement{signers ? ` (${signers} signature${signers === 1 ? '' : 's'})` : ''}.</b> If it is a real contract, stop here. Deleting destroys the only copy Cobalt holds.</li>
+            <li><b>This is a fully signed agreement{signers ? ` (${signers} signature${signers === 1 ? '' : 's'})` : ''}.</b> If it is a real contract, stop here. Deleting destroys the only copy Lapis holds.</li>
           )}
           <li>The signed PDFs, certificate, uploaded source documents and the full audit trail are erased.</li>
           <li>Any signing links already sent stop working.</li>
@@ -1011,7 +1011,7 @@ function RecipientRow({
         )}
         {canEdit && inflight && r.status === 'pending' && turn && r.kind === 'consultant' && (
           <>
-            <button type="button" className="btn btn--ghost btn--sm" onClick={onResend} title="Email them a link to sign in Cobalt">Resend</button>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={onResend} title="Email them a link to sign in Lapis">Resend</button>
             <button type="button" className="btn btn--sm" onClick={onSignNow}>Sign now</button>
           </>
         )}
