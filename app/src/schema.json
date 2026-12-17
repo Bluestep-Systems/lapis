@@ -1,0 +1,552 @@
+{
+  "org": "U142140",
+  "extractedAt": "2026-08-08T12:58:02.706Z",
+  "source": "https://gateway.bluestep.net/mcp (invoke_org_tool)",
+  "stats": {
+    "recordTypes": 8,
+    "baseTypes": 3,
+    "categories": 5,
+    "forms": 6,
+    "fields": 36,
+    "unlinkedForms": 0,
+    "fieldTypeCounts": {
+      "TEXT": 24,
+      "MEMO": 2,
+      "DATE": 3,
+      "PASSWORD": 1,
+      "HEADER": 2,
+      "BOOLEAN": 3,
+      "FULL_NAME": 1
+    }
+  },
+  "recordTypes": [
+    {
+      "topId": "1000003___25001",
+      "name": "Individual",
+      "displayName": "Individual",
+      "description": null,
+      "baseType": true,
+      "displayOrder": 0,
+      "parents": [],
+      "subTypes": [
+        "1000003___25003",
+        "1000003___141049"
+      ],
+      "baseFormId": "1000001__FID_name",
+      "displayFieldLabel": null,
+      "requiredForms": [],
+      "optionalForms": [],
+      "attachedForms": [
+        "1000001__SID_CONTACT",
+        "1000001__SID_ORGANIZATION"
+      ],
+      "inList": true,
+      "status": "partial",
+      "error": "Error: Cannot invoke \"myassn.dynamicdata.RequiredDynoMetaMaster.getChildren()\" because the return value of \"myassn.relate.EntityType.getRequiredMetaMasters()\" is null"
+    },
+    {
+      "topId": "1000003___25003",
+      "name": "User",
+      "displayName": "User",
+      "description": null,
+      "baseType": false,
+      "displayOrder": 0,
+      "parents": [
+        "1000003___25001"
+      ],
+      "subTypes": [],
+      "baseFormId": null,
+      "displayFieldLabel": null,
+      "requiredForms": [
+        "1000001__FID_onlineProfile"
+      ],
+      "optionalForms": [
+        "1000001___1100008"
+      ],
+      "attachedForms": [],
+      "inList": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "topId": "1000003___141049",
+      "name": "Staff",
+      "displayName": "Staff",
+      "description": "Staff Members",
+      "baseType": false,
+      "displayOrder": 0,
+      "parents": [
+        "1000003___25001"
+      ],
+      "subTypes": [],
+      "baseFormId": null,
+      "displayFieldLabel": null,
+      "requiredForms": [],
+      "optionalForms": [],
+      "attachedForms": [],
+      "inList": true,
+      "status": "partial",
+      "error": "Error: Cannot invoke \"myassn.dynamicdata.RequiredDynoMetaMaster.getChildren()\" because the return value of \"myassn.relate.EntityType.getRequiredMetaMasters()\" is null"
+    },
+    {
+      "topId": "1000003__SID_ORGANIZATION",
+      "name": "Organization",
+      "displayName": "Organization",
+      "description": null,
+      "baseType": true,
+      "displayOrder": 0,
+      "parents": [],
+      "subTypes": [],
+      "baseFormId": "1000001__SID_ORGANIZATION",
+      "displayFieldLabel": null,
+      "requiredForms": [],
+      "optionalForms": [],
+      "attachedForms": [],
+      "inList": true,
+      "status": "partial",
+      "error": "Error: Cannot invoke \"myassn.dynamicdata.RequiredDynoMetaMaster.getChildren()\" because the return value of \"myassn.relate.EntityType.getRequiredMetaMasters()\" is null"
+    },
+    {
+      "topId": "1000003__FID_company",
+      "name": "Company",
+      "displayName": "Company",
+      "description": null,
+      "baseType": true,
+      "displayOrder": 0,
+      "parents": [],
+      "subTypes": [
+        "1000003___141112",
+        "1000003___141130",
+        "1000003___141114"
+      ],
+      "baseFormId": "1000001___2197371",
+      "displayFieldLabel": "Name",
+      "requiredForms": [],
+      "optionalForms": [
+        "1000001___2197371"
+      ],
+      "attachedForms": [],
+      "inList": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "topId": "1000003___141112",
+      "name": "Lead",
+      "displayName": "Lead",
+      "description": null,
+      "baseType": false,
+      "displayOrder": 0,
+      "parents": [
+        "1000003__FID_company"
+      ],
+      "subTypes": [],
+      "baseFormId": null,
+      "displayFieldLabel": null,
+      "requiredForms": [],
+      "optionalForms": [],
+      "attachedForms": [],
+      "inList": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "topId": "1000003___141130",
+      "name": "Client",
+      "displayName": "Client",
+      "description": null,
+      "baseType": false,
+      "displayOrder": 0,
+      "parents": [
+        "1000003__FID_company"
+      ],
+      "subTypes": [],
+      "baseFormId": null,
+      "displayFieldLabel": null,
+      "requiredForms": [],
+      "optionalForms": [],
+      "attachedForms": [],
+      "inList": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "topId": "1000003___141114",
+      "name": "Former Client",
+      "displayName": "Former Client",
+      "description": null,
+      "baseType": false,
+      "displayOrder": 0,
+      "parents": [
+        "1000003__FID_company"
+      ],
+      "subTypes": [],
+      "baseFormId": null,
+      "displayFieldLabel": null,
+      "requiredForms": [],
+      "optionalForms": [],
+      "attachedForms": [],
+      "inList": true,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "forms": [
+    {
+      "topId": "1000001__SID_CONTACT",
+      "displayName": "Contact Info",
+      "singleEntry": true,
+      "fieldCount": 6,
+      "fields": [
+        {
+          "fieldId": "1000101__SID_CONTACT-MOBILE-PHONE",
+          "label": "Mobile Phone",
+          "columnName": "Mobile Phone",
+          "dbColumnName": "C1611",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_CONTACT-ADDRESS-STREET",
+          "label": "Address",
+          "columnName": "Address, Street",
+          "dbColumnName": "C1599",
+          "fieldType": "MEMO"
+        },
+        {
+          "fieldId": "1000101__SID_CONTACT-ADDRESS-CITY",
+          "label": "City",
+          "columnName": "Address, City",
+          "dbColumnName": "C1612",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_CONTACT-ADDRESS-STATE",
+          "label": "State",
+          "columnName": "Address, State",
+          "dbColumnName": "C1613",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_CONTACT-ADDRESS-POSTAL-CODE",
+          "label": "Postal Code",
+          "columnName": "Address, Postal Code",
+          "dbColumnName": "C1600",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_CONTACT-ADDRESS-COUNTRY",
+          "label": "Country",
+          "columnName": "Address, Country",
+          "dbColumnName": "C1614",
+          "fieldType": "TEXT"
+        }
+      ],
+      "status": "ok",
+      "error": null,
+      "usedBy": [
+        {
+          "recordTypeId": "1000003___25001",
+          "requirement": "attached"
+        }
+      ]
+    },
+    {
+      "topId": "1000001___1100008",
+      "displayName": "Credentials",
+      "singleEntry": false,
+      "fieldCount": 3,
+      "fields": [
+        {
+          "fieldId": "1000101__SID_CREDENTIAL",
+          "label": "Credential",
+          "columnName": "Credential",
+          "dbColumnName": "C1602",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_CREDENTIAL-DATE",
+          "label": "Effective Date",
+          "columnName": "Effective Date",
+          "dbColumnName": "C1603",
+          "fieldType": "DATE"
+        },
+        {
+          "fieldId": "1000101__SID_CREDENTIAL_END_DATE",
+          "label": "Expiration Date",
+          "columnName": "Expiration Date",
+          "dbColumnName": "C1604",
+          "fieldType": "DATE"
+        }
+      ],
+      "status": "ok",
+      "error": null,
+      "usedBy": [
+        {
+          "recordTypeId": "1000003___25003",
+          "requirement": "optional"
+        }
+      ]
+    },
+    {
+      "topId": "1000001__FID_onlineProfile",
+      "displayName": "Online Profile",
+      "singleEntry": true,
+      "fieldCount": 13,
+      "fields": [
+        {
+          "fieldId": "1000101__SID_USERNAME",
+          "label": "Username",
+          "columnName": "Username",
+          "dbColumnName": "C1582",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PASSWORD",
+          "label": "Password",
+          "columnName": "Password",
+          "dbColumnName": "C1583",
+          "fieldType": "PASSWORD"
+        },
+        {
+          "fieldId": "1000101__SID_LINKED-ACCOUNTS",
+          "label": "Linked Accounts",
+          "columnName": "Linked Accounts",
+          "dbColumnName": "C1619",
+          "fieldType": "MEMO"
+        },
+        {
+          "fieldId": "1000101__SID_FORGET-HEADER",
+          "label": "In case you forget...",
+          "columnName": "Header--In case you forget...",
+          "dbColumnName": null,
+          "fieldType": "HEADER"
+        },
+        {
+          "fieldId": "1000101__SID_PASSWORD-QUESTION",
+          "label": "Question We'll Ask",
+          "columnName": "Password Question",
+          "dbColumnName": "C1584",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PASSWORD-ANSWER",
+          "label": "Your Answer",
+          "columnName": "Password Answer",
+          "dbColumnName": "C1585",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_HEADER-SUB-PREFS",
+          "label": "Subscription Preferences",
+          "columnName": "Header--Subscription Preferences",
+          "dbColumnName": null,
+          "fieldType": "HEADER"
+        },
+        {
+          "fieldId": "1000101__SID_EMAIL-FORMAT",
+          "label": "Email Format",
+          "columnName": "HTML Email",
+          "dbColumnName": "C1586",
+          "fieldType": "BOOLEAN"
+        },
+        {
+          "fieldId": "1000101__SID_REMOTE-USER-KEY",
+          "label": "Remote User Key",
+          "columnName": "RemoteUserKey",
+          "dbColumnName": "C1587",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PASSWORD-EXPIRE-START",
+          "label": "Password Expire Start",
+          "columnName": "Password Expire Start",
+          "dbColumnName": "C1588",
+          "fieldType": "DATE"
+        },
+        {
+          "fieldId": "1000101__SID_EMAIL-VALIDATED",
+          "label": "Email Validated",
+          "columnName": "Email Validated",
+          "dbColumnName": "C1589",
+          "fieldType": "BOOLEAN"
+        },
+        {
+          "fieldId": "1000101__SID_PLATFORM-ENDORSE",
+          "label": "Platform Endorsements",
+          "columnName": "Platform Endorsements",
+          "dbColumnName": "C1590",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_MOBILE-PHONE-VALIDATED",
+          "label": "Mobile Phone Validated",
+          "columnName": "Mobile Phone Validated",
+          "dbColumnName": "C1598",
+          "fieldType": "BOOLEAN"
+        }
+      ],
+      "status": "ok",
+      "error": null,
+      "usedBy": [
+        {
+          "recordTypeId": "1000003___25003",
+          "requirement": "required"
+        }
+      ]
+    },
+    {
+      "topId": "1000001__FID_name",
+      "displayName": "Name and E-mail",
+      "singleEntry": true,
+      "fieldCount": 7,
+      "fields": [
+        {
+          "fieldId": "1000101__SID_PERSONALINFO-FIRST-NAME",
+          "label": "First Name",
+          "columnName": "First Name",
+          "dbColumnName": "C1578",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PERSONALINFO-LAST-NAME",
+          "label": "Last Name",
+          "columnName": "Last Name",
+          "dbColumnName": "C1579",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101___2880964",
+          "label": "Full Name",
+          "columnName": "Full Name",
+          "dbColumnName": "C1580",
+          "fieldType": "FULL_NAME"
+        },
+        {
+          "fieldId": "1000101__SID_PERSONALINFO-EMAIL",
+          "label": "Email",
+          "columnName": "Email Address",
+          "dbColumnName": "C1581",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PERSONALINFO-MIDDLE-NAME",
+          "label": "Middle Name",
+          "columnName": "Name, Middle",
+          "dbColumnName": "C1608",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PERSONALINFO-NICK-NAME",
+          "label": "Nickname",
+          "columnName": "Name, Nickname",
+          "dbColumnName": "C1609",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101__SID_PERSONALINFO-PICTURE-URL",
+          "label": "Picture Url",
+          "columnName": "Picture Url",
+          "dbColumnName": "C1610",
+          "fieldType": "TEXT"
+        }
+      ],
+      "status": "ok",
+      "error": null,
+      "usedBy": [
+        {
+          "recordTypeId": "1000003___25001",
+          "requirement": "base"
+        }
+      ]
+    },
+    {
+      "topId": "1000001__SID_ORGANIZATION",
+      "displayName": "Organization",
+      "singleEntry": true,
+      "fieldCount": 1,
+      "fields": [
+        {
+          "fieldId": "1000101__SID_ORGANIZATION-NAME",
+          "label": "Name",
+          "columnName": "Name",
+          "dbColumnName": "C1601",
+          "fieldType": "TEXT"
+        }
+      ],
+      "status": "ok",
+      "error": null,
+      "usedBy": [
+        {
+          "recordTypeId": "1000003___25001",
+          "requirement": "attached"
+        },
+        {
+          "recordTypeId": "1000003__SID_ORGANIZATION",
+          "requirement": "base"
+        }
+      ]
+    },
+    {
+      "topId": "1000001___2197371",
+      "displayName": "Company Info",
+      "singleEntry": true,
+      "fieldCount": 6,
+      "fields": [
+        {
+          "fieldId": "1000101___3674329",
+          "label": "Name",
+          "columnName": "Name",
+          "dbColumnName": "C1639",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101___3674469",
+          "label": "Website",
+          "columnName": "Website",
+          "dbColumnName": "C1649",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101___3674470",
+          "label": "Street",
+          "columnName": "Street",
+          "dbColumnName": "C1650",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101___3674471",
+          "label": "City",
+          "columnName": "City",
+          "dbColumnName": "C1651",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101___3674472",
+          "label": "State",
+          "columnName": "State",
+          "dbColumnName": "C1652",
+          "fieldType": "TEXT"
+        },
+        {
+          "fieldId": "1000101___3674473",
+          "label": "Postal Code",
+          "columnName": "Postal Code",
+          "dbColumnName": "C1653",
+          "fieldType": "TEXT"
+        }
+      ],
+      "status": "ok",
+      "error": null,
+      "usedBy": [
+        {
+          "recordTypeId": "1000003__FID_company",
+          "requirement": "base"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "get_record_type failed for 3 type(s), \"Individual\", \"Staff\", \"Organization\", so their forms are shown as \"attached\" without a required/optional distinction. The platform throws RequiredDynoMetaMaster…getRequiredMetaMasters() is null for any type with no required form, including the built-in Individual and Organization. Structure is unaffected: it comes from the relationship graph.",
+    "3 form(s) are referenced by a record type but missing from list_forms, \"Name and E-mail\", \"Organization\", \"Company Info\". Recovered from the record types' baseForm/allForms. A base form in particular can be absent from that list."
+  ]
+}
