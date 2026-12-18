@@ -1149,7 +1149,7 @@ export default function TicketPage() {
                 <div className="ef ef--wide">
                   <label htmlFor="c-name">Name<span className="ef__req" aria-hidden="true">*</span></label>
                   <input id="c-name" type="text" value={comp.name} autoComplete="off" autoFocus
-                    placeholder="Cobalt Maestro"
+                    placeholder="Lapis Maestro"
                     onChange={e => setComp(c => ({ ...c, name: e.target.value }))} />
                 </div>
                 <div className="ef">

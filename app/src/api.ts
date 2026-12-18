@@ -366,7 +366,7 @@ export async function login(username: string, password: string): Promise<LoginRe
         'Your username and password were accepted. You are signed in to BlueStep. But ' +
         'this account has no access to the endpoint Lapis reads its data from, so there ' +
         'is nothing to show you. An administrator needs to grant this account access to ' +
-        'the Cobalt Maestro endpoint; signing in again will not help. (If an administrator ' +
+        'the Lapis Maestro endpoint; signing in again will not help. (If an administrator ' +
         'just set your password, open My Account at /shared/user/myprofile.jsp to choose ' +
         'your own.)',
     }
@@ -2852,11 +2852,11 @@ export const createUser = (
 }> => maestroPost('createUser', { fields })
 
 // ------------------------------------------------------------- settings: staff invites
-// Sending goes to /b/cobaltInvites, a separate run-as-super endpoint (the platform only
+// Sending goes to /b/invites, a separate run-as-super endpoint (the platform only
 // lets named admins invite; this one checks Leadership itself). It is a mutating endpoint,
 // so every request carries a fresh CSRF token. Everything else is on the Maestro.
 
-const INVITES_URL = '/b/cobaltInvites'
+const INVITES_URL = '/b/invites'
 
 async function invitesPost(action: string, payload: Record<string, unknown>): Promise<any> {
   let res: Response
@@ -2871,7 +2871,7 @@ async function invitesPost(action: string, payload: Record<string, unknown>): Pr
       body: JSON.stringify({ action, ...payload }),
     })
   } catch {
-    throw new ApiError('Could not reach Cobalt Invites. Check your connection.', { code: 'NETWORK' })
+    throw new ApiError('Could not reach Lapis Invites. Check your connection.', { code: 'NETWORK' })
   }
   return handle(res)
 }
